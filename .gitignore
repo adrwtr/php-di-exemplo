@@ -33,3 +33,5 @@ composer.phar
 
 banco.sqlite
 composer.lock
+
+.bmad
