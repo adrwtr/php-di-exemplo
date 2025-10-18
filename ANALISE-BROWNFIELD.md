@@ -422,34 +422,38 @@ docker run -it --rm -v "$PWD":/usr/src/myapp -p 8080:8080 --name php-di-exemplo 
 
 ### 12.1 Problemas Identificados:
 
-1. ⚠️ **Exceções não tipadas corretamente**
+1. ✅ **~~Tipo de retorno jsonSerialize() incompatível~~ [CORRIGIDO]**
+   - Linha 72 em `Usuario.php`: faltava tipo de retorno `mixed`
+   - **Status:** Corrigido - adicionado `: mixed` ao método
+
+2. ⚠️ **Exceções não tipadas corretamente**
    - Linha 64/68 em `UsuarioMemoryRepository.php`: `throw Exception(...)` sem `new`
    - Linha 80 em `UsuarioSQLiteRepository.php`: mesmo problema
 
-2. ⚠️ **Nomenclatura mista**
+3. ⚠️ **Nomenclatura mista**
    - Uso de prefixos húngaros: `$arrUsuarios`, `$objUsuario`, `$sn_test`
    - Campo `ds_nome` (estilo banco de dados) na entidade
    - Mistura de português e inglês
 
-3. ⚠️ **Acoplamento de idiomas**
+4. ⚠️ **Acoplamento de idiomas**
    - Código em inglês e português misturados
    - Endpoints em português
 
-4. ⚠️ **Logger desabilitado**
+5. ⚠️ **Logger desabilitado**
    - `Action.php` tem logger comentado
    - Dificulta debugging em produção
 
-5. ⚠️ **Código comentado**
+6. ⚠️ **Código comentado**
    - Várias seções com código comentado (var_dump, etc.)
 
-6. ⚠️ **Falta de validação robusta**
+7. ⚠️ **Falta de validação robusta**
    - Validação básica de entrada
    - Sem DTOs de request específicos
 
-7. ⚠️ **Versionamento de API ausente**
+8. ⚠️ **Versionamento de API ausente**
    - Sem versionamento na URL (`/v1/usuarios`)
 
-8. ⚠️ **Documentação de API**
+9. ⚠️ **Documentação de API**
    - Sem OpenAPI/Swagger
 
 ### 12.2 Segurança:
